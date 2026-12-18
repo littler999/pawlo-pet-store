@@ -1,6 +1,6 @@
 {
-  "name": "kova-store",
-  "version": "0.1.0",
+  "name": "pawlo-pet-store",
+  "version": "1.0.0",
   "private": true,
   "scripts": {
     "dev": "next dev --turbopack",
@@ -10,21 +10,19 @@
     "test:api": "node scripts/verify-api.mjs"
   },
   "dependencies": {
-    "@types/pg": "^8.23.1",
-    "lucide-react": "^0.475.0",
-    "next": "^15.2.4",
-    "pg": "^8.23.1",
-    "react": "^19.0.0",
-    "react-dom": "^19.0.0",
-    "zod": "^3.24.2"
-  },
-  "devDependencies": {
     "@types/node": "^22.13.0",
+    "@types/pg": "^8.11.11",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
     "autoprefixer": "^10.4.20",
+    "lucide-react": "^0.475.0",
+    "next": "^15.2.4",
+    "pg": "^8.13.3",
     "postcss": "^8.5.1",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
     "tailwindcss": "^3.4.17",
-    "typescript": "^5.7.3"
+    "typescript": "^5.7.3",
+    "zod": "^3.24.2"
   }
 }
