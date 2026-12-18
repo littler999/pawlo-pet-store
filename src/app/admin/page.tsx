@@ -291,17 +291,8 @@ export default function AdminPage() {
             </button>
           </form>
 
-          <div className="pt-4 border-t border-line flex items-center justify-between text-xs text-muted">
-            <span>
-              Demo passcode: <code className="px-1.5 py-0.5 bg-surface text-ink">pawlo-admin</code>
-            </span>
-            <button
-              type="button"
-              onClick={() => setPassword("pawlo-admin")}
-              className="text-accent hover:underline font-medium"
-            >
-              Auto-fill
-            </button>
+          <div className="pt-4 border-t border-line text-center text-xs text-muted">
+            Protected by HTTP-only signed session cookie. Set <code className="px-1 py-0.5 bg-surface text-ink">ADMIN_PASSWORD</code> in environment variables.
           </div>
         </div>
       </div>

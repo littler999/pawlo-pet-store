@@ -76,7 +76,7 @@ async function run() {
     const login = await fetch(`${BASE}/api/admin/auth`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ password: process.env.ADMIN_PASSWORD || "pawlo-admin" }),
+      body: JSON.stringify({ password: process.env.ADMIN_PASSWORD || "local-dev-pass" }),
     });
     assert(login.status === 200, `login status ${login.status}`);
     const cookie = (login.headers.get("set-cookie") || "").split(";")[0];

@@ -2,8 +2,8 @@ import crypto from "node:crypto";
 import { cookies } from "next/headers";
 
 const COOKIE_NAME = "pawlo_admin_session";
-const SECRET = process.env.ADMIN_SECRET || "pawlo-local-dev-secret-change-in-prod";
-const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || "pawlo-admin";
+const SECRET = process.env.ADMIN_SECRET || "local-dev-session-fallback-key";
+const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || "local-dev-pass";
 
 function signToken(payload: string): string {
   const sig = crypto.createHmac("sha256", SECRET).update(payload).digest("hex");
