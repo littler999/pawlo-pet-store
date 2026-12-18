@@ -45,14 +45,17 @@ export async function POST(request: NextRequest) {
     const bucket = process.env.SUPABASE_STORAGE_BUCKET || "product-images";
 
     if (supabaseUrl && supabaseKey) {
+      const headers: Record<string, string> = {
+        apikey: supabaseKey,
+        "Content-Type": file.type,
+        "x-upsert": "true",
+      };
+      if (!supabaseKey.startsWith("sb_secret_")) {
+        headers.Authorization = `Bearer ${supabaseKey}`;
+      }
       const uploadRes = await fetch(`${supabaseUrl}/storage/v1/object/${bucket}/${filename}`, {
         method: "POST",
-        headers: {
-          Authorization: `Bearer ${supabaseKey}`,
-          apikey: supabaseKey,
-          "Content-Type": file.type,
-          "x-upsert": "true",
-        },
+        headers,
         body: bytes,
       });
 
